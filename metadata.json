@@ -1,0 +1,321 @@
+{
+  "name": "Crystal Refraction Field",
+  "slug": "crystal-refraction",
+  "version": 1,
+  "description": "Six raymarched octahedral crystals drift across the screen, refracting the background through each face with per-channel chromatic dispersion at the rim.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "crystals",
+    "raymarching",
+    "refraction",
+    "chromatic-aberration",
+    "premium"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "poster": "/images/heroes/crystal-refraction.png",
+  "install": {
+    "package": "@crazygl/hero-crystal-refraction"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Refracted.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Six crystals drifting through space, refracting everything behind them and splitting light into rainbow rims.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Real refraction</h2><p>Per-channel UV offset by surface normal.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Octahedral SDF</h2><p>Six raymarched gems orbit slowly.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Refracted.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "backgroundImage",
+            "label": "Background image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature4.avif",
+            "description": "Visible through the crystals."
+          },
+          {
+            "id": "bgFallbackA",
+            "label": "BG colour A (procedural)",
+            "type": "color",
+            "default": "#1a0d3d"
+          },
+          {
+            "id": "bgFallbackB",
+            "label": "BG colour B (procedural)",
+            "type": "color",
+            "default": "#3a1670"
+          },
+          {
+            "id": "bgFallbackC",
+            "label": "BG colour C (procedural)",
+            "type": "color",
+            "default": "#06081a"
+          }
+        ]
+      },
+      {
+        "label": "Layout",
+        "fields": [
+          {
+            "id": "centerX",
+            "label": "Group X position",
+            "type": "slider",
+            "default": 0,
+            "min": -0.6,
+            "max": 0.6,
+            "step": 0.01,
+            "description": "Where the cluster sits horizontally. 0 = centred."
+          },
+          {
+            "id": "centerY",
+            "label": "Group Y position",
+            "type": "slider",
+            "default": 0,
+            "min": -0.4,
+            "max": 0.4,
+            "step": 0.01,
+            "description": "Where the cluster sits vertically. 0 = centred."
+          }
+        ]
+      },
+      {
+        "label": "Arrangement",
+        "fields": [
+          {
+            "id": "crystalCount",
+            "label": "Crystals",
+            "type": "slider",
+            "default": 6,
+            "min": 1,
+            "max": 10,
+            "step": 1
+          },
+          {
+            "id": "orbitRadius",
+            "label": "Orbit radius",
+            "type": "slider",
+            "default": 0.55,
+            "min": 0.0,
+            "max": 1.4,
+            "step": 0.01,
+            "description": "Distance from each crystal to the group centre. 0 = all crystals stacked."
+          },
+          {
+            "id": "orbitTilt",
+            "label": "Orbit tilt",
+            "type": "slider",
+            "default": 0.7,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "description": "How face-on you view the orbit ring. 1 = round circle (face-on); lower = elliptical, near edge-on."
+          },
+          {
+            "id": "radiusJitter",
+            "label": "Radius jitter",
+            "type": "slider",
+            "default": 0.18,
+            "min": 0.0,
+            "max": 0.5,
+            "step": 0.01,
+            "description": "Per-crystal radial wobble \u2014 gives the orbit organic variation."
+          },
+          {
+            "id": "bobAmount",
+            "label": "Vertical bob",
+            "type": "slider",
+            "default": 0.1,
+            "min": 0.0,
+            "max": 0.4,
+            "step": 0.01,
+            "description": "Amount each crystal bobs up and down independently."
+          },
+          {
+            "id": "orbitSpeed",
+            "label": "Orbit speed",
+            "type": "slider",
+            "default": 0.18,
+            "min": 0.0,
+            "max": 1.5,
+            "step": 0.01,
+            "description": "Rate at which the cluster rotates around its centre."
+          },
+          {
+            "id": "spinSpeed",
+            "label": "Crystal spin",
+            "type": "slider",
+            "default": 1,
+            "min": 0.0,
+            "max": 3.0,
+            "step": 0.05,
+            "description": "Rate at which each crystal spins on its own axes."
+          }
+        ]
+      },
+      {
+        "label": "Crystal",
+        "fields": [
+          {
+            "id": "tint",
+            "label": "Tint",
+            "type": "color",
+            "default": "#dde7ff"
+          },
+          {
+            "id": "rimColor",
+            "label": "Rim",
+            "type": "color",
+            "default": "#ffd1ff"
+          },
+          {
+            "id": "refraction",
+            "label": "Refraction",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2.5,
+            "step": 0.05
+          },
+          {
+            "id": "chromatic",
+            "label": "Chromatic dispersion",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 3,
+            "step": 0.05
+          },
+          {
+            "id": "fresnel",
+            "label": "Fresnel",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2.5,
+            "step": 0.05
+          },
+          {
+            "id": "crystalSize",
+            "label": "Crystal size",
+            "type": "slider",
+            "default": 0.32,
+            "min": 0.1,
+            "max": 0.7,
+            "step": 0.01
+          },
+          {
+            "id": "speed",
+            "label": "Time scale",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 2,
+            "step": 0.05,
+            "description": "Master time multiplier \u2014 affects both orbit and spin together."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
